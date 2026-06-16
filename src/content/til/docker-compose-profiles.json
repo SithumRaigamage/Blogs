@@ -1,0 +1,7 @@
+{
+	"title": "Using Profiles in Docker Compose",
+	"date": "2024-05-30",
+	"tags": ["Docker", "DevOps", "Infrastructure"],
+	"category": "Infrastructure",
+	"content": "By assigning `profiles: [\"debug\"]` to a service in Compose, the container won't start unless the profile is exclusively booted via `--profile debug up`. Perfect for keeping local heavy databases dormant until explicitly needed."
+}

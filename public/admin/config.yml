@@ -1,0 +1,59 @@
+backend:
+  name: github
+  # REPLACE THIS WITH YOUR GITHUB USERNAME AND REPO NAME
+  repo: your-github-username/your-repo-name
+  branch: main
+  # Sveltia has a default open-source OAuth server you can use! 
+  base_url: https://sveltia-cms.net
+
+media_folder: "public/assets"
+public_folder: "/assets"
+
+collections:
+  - name: "blog"
+    label: "Blogs (Deep Knowledge)"
+    folder: "src/content/blog"
+    create: true
+    extension: "json"
+    format: "json"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Description", name: "description", widget: "string"}
+      - {label: "Date", name: "date", widget: "datetime"}
+      - {label: "Tags", name: "tags", widget: "list", default: []}
+      - {label: "Focus Area", name: "focus_area", widget: "select", options: ["frontend", "backend", "devops", "architecture", "other"]}
+      - {label: "Status", name: "status", widget: "select", options: ["draft", "published"], default: "draft"}
+      - label: "System Design"
+        name: "system_design"
+        widget: "object"
+        fields:
+          - {label: "Problem", name: "problem", widget: "text", required: false}
+          - {label: "Approach", name: "approach", widget: "text", required: false}
+          - {label: "Trade-offs", name: "tradeoffs", widget: "text", required: false}
+          - {label: "Outcome", name: "outcome", widget: "text", required: false}
+      - {label: "Thinking Notes", name: "thinking_notes", widget: "list", default: [], required: false}
+      - {label: "Content", name: "content", widget: "text"}
+
+  - name: "til"
+    label: "TILs (Atomic Insights)"
+    folder: "src/content/til"
+    create: true
+    extension: "json"
+    format: "json"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Date", name: "date", widget: "datetime"}
+      - {label: "Category", name: "category", widget: "string"}
+      - {label: "Tags", name: "tags", widget: "list", default: []}
+      - {label: "Content", name: "content", widget: "text"}
+
+  - name: "path"
+    label: "Paths (Curated Tracks)"
+    folder: "src/content/path"
+    create: true
+    extension: "json"
+    format: "json"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Description", name: "description", widget: "string"}
+      - {label: "Nodes (Format: blog-node-api-auth)", name: "nodes", widget: "list"}

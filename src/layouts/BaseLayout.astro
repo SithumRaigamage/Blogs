@@ -1,0 +1,209 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { title = 'SITHUM OS — Developer Knowledge OS', description = 'A performance-first developer knowledge system that transforms blogs and daily learnings into a connected engineering brain.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content="Sithum OS" />
+	</head>
+	<body>
+		<script is:inline>
+			// Apply dev mode instantly before render to prevent flash
+			if (localStorage.getItem('sithum-os-dev-mode') === 'true') {
+				document.documentElement.classList.add('dev-mode');
+				document.body.classList.add('dev-mode');
+			}
+		</script>
+		<header class="glass-header">
+			<nav class="container">
+				<div class="header-content">
+					<a href="/" class="logo gradient-text">SITHUM OS</a>
+					<ul class="nav-links">
+						<li><a href="/blog">Blogs</a></li>
+						<li><a href="/til">TIL</a></li>
+						<li><a href="/timeline">Timeline</a></li>
+						<li><a href="/paths">Paths</a></li>
+					</ul>
+					<div class="nav-actions">
+						<button id="dev-toggle" class="dev-trigger" aria-label="Toggle Dev Mode">
+							<span class="icon">🧑‍💻</span><span class="text">Dev Mode</span>
+						</button>
+						<button id="cmd-btn" class="cmd-trigger">
+							<span class="cmd-icon">⌘</span> K
+						</button>
+					</div>
+				</div>
+			</nav>
+		</header>
+
+		<main class="container">
+			<slot />
+		</main>
+
+		<footer class="glass-footer">
+			<div class="container footer-content">
+				<p>© {new Date().getFullYear()} — Built on Astro</p>
+				<p class="status-indicator">
+					<span class="status-dot"></span> System Online
+				</p>
+			</div>
+		</footer>
+
+		<style>
+			.glass-header {
+				position: sticky;
+				top: 0;
+				z-index: 1000;
+				background: rgba(10, 10, 12, 0.8);
+				backdrop-filter: blur(12px);
+				border-bottom: 1px solid var(--border-glass);
+				padding: 1rem 0;
+			}
+
+			.header-content {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+
+			.logo {
+				font-family: var(--font-head);
+				font-weight: 700;
+				font-size: 1.5rem;
+				text-decoration: none;
+				letter-spacing: -0.05em;
+			}
+
+			.nav-links {
+				display: flex;
+				list-style: none;
+				gap: 2rem;
+				margin: 0;
+				padding: 0;
+			}
+
+			.nav-links a {
+				color: var(--text-secondary);
+				text-decoration: none;
+				font-weight: 500;
+				transition: var(--transition-smooth);
+			}
+
+			.nav-links a:hover {
+				color: var(--accent-primary);
+				text-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+			}
+
+			.nav-actions {
+				display: flex;
+				gap: 1rem;
+				align-items: center;
+			}
+
+			.dev-trigger {
+				background: transparent;
+				border: 1px solid var(--border-glass);
+				color: var(--text-secondary);
+				padding: 0.4rem 0.8rem;
+				border-radius: 6px;
+				font-family: var(--font-mono);
+				cursor: pointer;
+				transition: var(--transition-smooth);
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+			}
+
+			.dev-trigger:hover, body.dev-mode .dev-trigger {
+				background: rgba(16, 185, 129, 0.1);
+				border-color: var(--accent-secondary);
+				color: var(--accent-secondary);
+			}
+
+			.cmd-trigger {
+				background: var(--bg-secondary);
+				border: 1px solid var(--border-glass);
+				color: var(--text-secondary);
+				padding: 0.4rem 0.8rem;
+				border-radius: 6px;
+				font-family: var(--font-mono);
+				cursor: pointer;
+				transition: var(--transition-smooth);
+			}
+
+			.cmd-trigger:hover {
+				background: var(--border-glass);
+				color: var(--text-primary);
+			}
+
+			.cmd-btn {
+				font-weight: 700;
+			}
+
+			main {
+				padding: 4rem 1.5rem;
+				min-height: calc(100vh - 160px);
+			}
+
+			.glass-footer {
+				background: var(--bg-secondary);
+				border-top: 1px solid var(--border-glass);
+				padding: 2rem 0;
+				margin-top: 4rem;
+				font-size: 0.9rem;
+				color: var(--text-secondary);
+			}
+
+			.footer-content {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+
+			.status-indicator {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+			}
+
+			.status-dot {
+				width: 8px;
+				height: 8px;
+				background: var(--accent-secondary);
+				border-radius: 50%;
+				box-shadow: 0 0 8px var(--accent-secondary);
+				animation: pulse 2s infinite;
+			}
+
+			@keyframes pulse {
+				0% { opacity: 0.5; }
+				50% { opacity: 1; }
+				100% { opacity: 0.5; }
+			}
+		</style>
+		
+		<script is:inline>
+			const devToggle = document.getElementById('dev-toggle');
+			
+			devToggle?.addEventListener('click', () => {
+				const isDev = document.body.classList.toggle('dev-mode');
+				document.documentElement.classList.toggle('dev-mode', isDev);
+				localStorage.setItem('sithum-os-dev-mode', isDev ? 'true' : 'false');
+			});
+		</script>
+	</body>
+</html>

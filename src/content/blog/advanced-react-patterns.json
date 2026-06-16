@@ -1,0 +1,19 @@
+{
+	"title": "Advanced React Component Patterns",
+	"description": "Mastering compound components and custom hooks to build highly reusable UI libraries.",
+	"date": "2024-05-12",
+	"tags": ["React", "TypeScript", "Frontend", "Design Patterns"],
+	"status": "published",
+	"focus_area": "frontend",
+	"system_design": {
+		"problem": "Massive prop-drilling and monolithic components making the codebase rigid.",
+		"approach": "Implemented the Compound Component pattern and extracted state logic into custom React hooks.",
+		"tradeoffs": "Slight learning curve for junior developers compared to single massive components.",
+		"outcome": "Reduced component complexity by 60% and enabled high reusability across multiple projects."
+	},
+	"thinking_notes": [
+		"Considered using Redux for state, but standard Context API combined with Hooks was enough.",
+		"The Headless UI approach is definitely the future of component libraries."
+	],
+	"content": "Building scalable React applications requires moving past simple prop handling and embracing patterns like Compound Components. This allows developers to decouple internal state management from the visual rendering..."
+}

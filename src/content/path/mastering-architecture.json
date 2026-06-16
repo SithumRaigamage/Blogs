@@ -1,0 +1,5 @@
+{
+	"title": "Mastering System Architecture",
+	"description": "A guided journey from monolithic builds to scalable microservices.",
+	"nodes": ["blog-scaling-with-microservices", "til-docker-caching"]
+}

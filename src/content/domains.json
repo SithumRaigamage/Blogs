@@ -1,0 +1,6 @@
+{
+	"Architecture & Design": ["architecture", "microservices", "system design", "scalability", "patterns", "design", "design patterns"],
+	"Technology / Stack": ["node.js", "react", "typescript", "astro", "angular", "javascript", "python", "go", "frontend", "backend"],
+	"Tools & DevOps": ["docker", "jenkins", "git", "kubernetes", "ci/cd", "aws", "linux", "cloud", "infrastructure"],
+	"Security": ["security", "oauth", "jwt", "auth", "encryption"]
+}

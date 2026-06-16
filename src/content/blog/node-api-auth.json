@@ -1,0 +1,19 @@
+{
+	"title": "Securing Node.js APIs with JWT & Refresh Tokens",
+	"description": "Building a robust, stateless authentication system for production web applications.",
+	"date": "2024-07-01",
+	"tags": ["Node.js", "Security", "JWT", "Backend"],
+	"status": "published",
+	"focus_area": "backend",
+	"system_design": {
+		"problem": "Handling stateless authentication globally across multiple distributed client applications and microservices.",
+		"approach": "Implemented Short-Lived Access Tokens (JWT) combined with secure, HTTP-only Refresh Tokens stored in Redis.",
+		"tradeoffs": "Increased complexity on the client to handle automatic token refreshing on 401s.",
+		"outcome": "Centralized auth strategy preventing CSRF and mitigating XSS token theft."
+	},
+	"thinking_notes": [
+		"Never store JWTs in local storage.",
+		"Redis is amazing for blacklisting refresh tokens instantly on logout."
+	],
+	"content": "A standard JWT system solves session scale, but poses security risks without refresh mechanisms. By leveraging HttpOnly cookies for the refresh token and keeping access tokens extremely short lived, your API stays scalable and bulletproof..."
+}

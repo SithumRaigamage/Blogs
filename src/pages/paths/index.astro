@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const paths = await getCollection('path');
+---
+
+<BaseLayout title="Reading Paths | SITHUM OS">
+	<div class="animate-fade">
+		<header class="page-header">
+			<h1 class="gradient-text">Curated Learning Tracks</h1>
+			<p>Guided journeys through specific domains and technologies.</p>
+		</header>
+
+		<section class="paths-grid">
+			{paths.map(path => (
+				<a href={`/paths/${path.id}`} class="path-card glass-card">
+					<div class="card-content">
+						<h2>{path.data.title}</h2>
+						<p>{path.data.description}</p>
+					</div>
+					<div class="card-footer">
+						<span class="node-count">{path.data.nodes.length} Modules</span>
+						<span class="start-btn">Start Path →</span>
+					</div>
+				</a>
+			))}
+		</section>
+	</div>
+
+	<style>
+		.page-header {
+			margin-bottom: 4rem;
+			text-align: center;
+		}
+
+		.page-header h1 {
+			font-size: 3.5rem;
+			margin-bottom: 1rem;
+		}
+
+		.page-header p {
+			color: var(--text-secondary);
+			font-size: 1.25rem;
+		}
+
+		.paths-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+			gap: 2rem;
+			max-width: 1000px;
+			margin: 0 auto;
+		}
+
+		.path-card {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			text-decoration: none;
+			color: inherit;
+			height: 100%;
+			min-height: 250px;
+		}
+
+		.card-content h2 {
+			font-size: 1.75rem;
+			margin-bottom: 1rem;
+			color: var(--text-primary);
+			transition: var(--transition-smooth);
+		}
+
+		.path-card:hover .card-content h2 {
+			color: var(--accent-primary);
+		}
+
+		.card-content p {
+			color: var(--text-secondary);
+			line-height: 1.6;
+		}
+
+		.card-footer {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-top: 2rem;
+			padding-top: 1rem;
+			border-top: 1px solid var(--border-glass);
+		}
+
+		.node-count {
+			font-family: var(--font-mono);
+			font-size: 0.85rem;
+			color: var(--accent-secondary);
+			background: rgba(16, 185, 129, 0.1);
+			padding: 0.3rem 0.6rem;
+			border-radius: 4px;
+		}
+
+		.start-btn {
+			font-weight: 600;
+			color: var(--accent-primary);
+		}
+
+		@media (max-width: 768px) {
+			.page-header h1 { font-size: 2.5rem; }
+			.paths-grid { grid-template-columns: 1fr; }
+		}
+	</style>
+</BaseLayout>

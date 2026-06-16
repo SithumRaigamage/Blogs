@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const blogs = await getCollection('blog');
+const tils = await getCollection('til');
+
+const allContent = [...blogs, ...tils].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const groupedByYear = allContent.reduce((acc, item) => {
+	const year = item.data.date.getFullYear();
+	if (!acc[year]) acc[year] = [];
+	acc[year].push(item);
+	return acc;
+}, {} as Record<number, any[]>);
+
+const years = Object.keys(groupedByYear).map(Number).sort((a, b) => b - a);
+---
+
+<BaseLayout title="Build Timeline | SITHUM OS">
+	<div class="animate-fade">
+		<header class="page-header">
+			<h1 class="gradient-text">Build Timeline</h1>
+			<p>A narrative tree mapping continuous engineering evolution.</p>
+		</header>
+
+		<section class="ascii-tree-container glass-card">
+			<div class="tree-body">
+				<div class="tree-start">root@sithum-os:~/timeline$ tree</div>
+				<div class="tree-root-dot">.</div>
+				
+				{years.map(year => (
+					<div class="tree-year-block">
+						<div class="tree-year-node">
+							<span class="ascii-branch">├──</span> <span class="year-text">{year}</span>
+						</div>
+						<div class="tree-branches">
+							{groupedByYear[year].map((item, index) => {
+								const isLastItem = index === groupedByYear[year].length - 1;
+								const connector = isLastItem ? '└──' : '├──';
+								
+								return (
+									<div class="tree-leaf">
+										<span class="ascii-trunk">│</span>
+										<span class="ascii-branch">&nbsp;&nbsp;&nbsp;{connector}</span>
+										<a href={`/${item.collection}/${item.id}`} class="leaf-link">
+											{item.data.title}
+										</a>
+										<span class="leaf-meta">
+											[{item.collection === 'blog' ? 'Blog' : 'TIL'} • {item.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}]
+										</span>
+									</div>
+								);
+							})}
+							{/* Adds a continuation line between years unless it's the very last year */}
+							{year !== years[years.length - 1] && (
+								<div class="tree-spacer"><span class="ascii-trunk">│</span></div>
+							)}
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
+	</div>
+
+	<style>
+		.page-header {
+			margin-bottom: 4rem;
+			text-align: center;
+		}
+
+		.page-header h1 {
+			font-size: 3.5rem;
+			margin-bottom: 1rem;
+		}
+
+		.page-header p {
+			color: var(--text-secondary);
+			font-size: 1.25rem;
+		}
+
+		.ascii-tree-container {
+			max-width: 900px;
+			margin: 0 auto;
+			padding: 3rem;
+			font-family: var(--font-mono);
+			background: #050505; /* Deep terminal background */
+			border: 1px solid rgba(255, 255, 255, 0.05);
+		}
+
+		.tree-body {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.tree-start {
+			color: var(--accent-secondary);
+			margin-bottom: 1.5rem;
+			font-size: 0.95rem;
+		}
+
+		.tree-root-dot {
+			color: var(--accent-primary);
+			font-weight: bold;
+			font-size: 1.1rem;
+		}
+
+		.tree-year-block {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.ascii-trunk, .ascii-branch {
+			color: #334155; /* Slate 700 */
+			white-space: pre;
+		}
+
+		.tree-year-node {
+			display: flex;
+			align-items: center;
+			margin-top: 0.2rem;
+		}
+
+		.year-text {
+			color: var(--accent-primary);
+			font-weight: bold;
+			font-size: 1.1rem;
+			margin-left: 0.5rem;
+		}
+
+		.tree-branches {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.tree-leaf {
+			display: flex;
+			align-items: center;
+			margin-top: 0.3rem;
+			padding-right: 1rem;
+		}
+
+		.leaf-link {
+			color: var(--text-primary);
+			text-decoration: none;
+			margin-left: 0.5rem;
+			transition: var(--transition-smooth);
+		}
+
+		.leaf-link:hover {
+			color: var(--accent-secondary);
+			text-decoration: underline;
+		}
+
+		.leaf-meta {
+			margin-left: 1rem;
+			color: var(--text-secondary);
+			font-size: 0.8rem;
+		}
+
+		.tree-spacer {
+			height: 1.5rem;
+		}
+
+		@media (max-width: 768px) {
+			.ascii-tree-container { padding: 1.5rem; overflow-x: auto; }
+			.tree-leaf { flex-direction: column; align-items: flex-start; }
+			.leaf-meta { margin-left: 3rem; margin-top: 0.2rem; }
+			.page-header h1 { font-size: 2.5rem; }
+		}
+	</style>
+</BaseLayout>

@@ -1,0 +1,7 @@
+{
+	"title": "Optimizing Docker Build Caching for Node.js",
+	"date": "2024-03-20",
+	"tags": ["Docker", "Node.js", "DevOps"],
+	"category": "DevOps",
+	"content": "By copying `package.json` and `package-lock.json` before other files, we can ensure that `npm install` layer is only rebuilt when dependencies change."
+}

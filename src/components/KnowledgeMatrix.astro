@@ -1,0 +1,194 @@
+---
+import { getCollection } from 'astro:content';
+import domainMapping from '../content/domains.json';
+
+const blogs = await getCollection('blog');
+const tils = await getCollection('til');
+const allContent = [...blogs, ...tils];
+
+// Initialize statistics object targeting all domain keys present in the JSON file + "Other"
+type Metric = { count: number; items: Set<string> };
+const domains: Record<string, Record<string, Metric>> = { 'Other': {} };
+
+Object.keys(domainMapping).forEach(key => {
+	domains[key] = {};
+});
+
+allContent.forEach(item => {
+	item.data.tags.forEach((tag: string) => {
+		const lowerTag = tag.toLowerCase();
+		let matchedDomain = 'Other';
+
+		// Find which domain this tag belongs to
+		for (const [domainName, keywords] of Object.entries(domainMapping)) {
+			if (keywords.includes(lowerTag)) {
+				matchedDomain = domainName;
+				break;
+			}
+		}
+
+		// Update domain statistics
+		if (!domains[matchedDomain][tag]) {
+			domains[matchedDomain][tag] = { count: 0, items: new Set() };
+		}
+		
+		domains[matchedDomain][tag].count += 1;
+		domains[matchedDomain][tag].items.add(item.id);
+	});
+});
+
+// Remove unused domains and sort tags inside each
+const activeDomains = Object.entries(domains)
+	.filter(([_, tags]) => Object.keys(tags).length > 0)
+	.map(([domainName, tags]) => {
+		const sortedTags = Object.entries(tags)
+			.sort(([, a], [, b]) => b.count - a.count);
+		return { domainName, sortedTags };
+	});
+---
+
+<div class="knowledge-matrix">
+	{activeDomains.map(({ domainName, sortedTags }) => (
+		<div class="domain-card">
+			<div class="domain-header">
+				<h3>{domainName}</h3>
+				<span class="domain-total">{sortedTags.reduce((sum, [, data]) => sum + data.count, 0)} Nodes</span>
+			</div>
+			
+			<div class="skills-list">
+				{sortedTags.map(([tagName, data]) => (
+					<div class="skill-row">
+						<div class="skill-info">
+							<span class="skill-name">{tagName}</span>
+							<span class="skill-count">{data.count} items</span>
+						</div>
+						<div class="skill-bar-container">
+							{/* Simple visual bar relative to a max of 10 items for visual scale */}
+							<div class="skill-bar" style={`width: ${Math.min((data.count / 10) * 100, 100)}%`}></div>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+	))}
+</div>
+
+<style>
+	.knowledge-matrix {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 1.5rem;
+		width: 100%;
+		height: 100%;
+		overflow-y: auto;
+		padding: 1rem;
+	}
+
+	.domain-card {
+		background: rgba(255, 255, 255, 0.02);
+		border: 1px solid rgba(255, 255, 255, 0.05);
+		border-radius: 12px;
+		padding: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		height: fit-content;
+		transition: var(--transition-smooth);
+	}
+
+	.domain-card:hover {
+		border-color: rgba(59, 130, 246, 0.3);
+		transform: translateY(-2px);
+		box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+	}
+
+	body.dev-mode .domain-card:hover {
+		border-color: rgba(16, 185, 129, 0.3);
+	}
+
+	.domain-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 1.5rem;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		padding-bottom: 1rem;
+	}
+
+	.domain-header h3 {
+		font-size: 1.2rem;
+		margin: 0;
+		color: var(--text-primary);
+	}
+
+	.domain-total {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--accent-primary);
+		background: rgba(59, 130, 246, 0.1);
+		padding: 0.25rem 0.5rem;
+		border-radius: 4px;
+	}
+
+	body.dev-mode .domain-total {
+		color: var(--accent-secondary);
+		background: rgba(16, 185, 129, 0.1);
+	}
+
+	.skills-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	.skill-row {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.skill-info {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 0.9rem;
+	}
+
+	.skill-name {
+		font-weight: 500;
+		color: var(--text-primary);
+	}
+
+	.skill-count {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		color: var(--text-secondary);
+	}
+
+	.skill-bar-container {
+		width: 100%;
+		height: 6px;
+		background: rgba(0, 0, 0, 0.3);
+		border-radius: 3px;
+		overflow: hidden;
+	}
+
+	.skill-bar {
+		height: 100%;
+		background: linear-gradient(90deg, var(--accent-primary), rgba(59, 130, 246, 0.5));
+		border-radius: 3px;
+		min-width: 5%;
+	}
+
+	body.dev-mode .skill-bar {
+		background: linear-gradient(90deg, var(--accent-secondary), rgba(16, 185, 129, 0.5));
+	}
+	
+	/* Scrollbar for container if it gets too large */
+	.knowledge-matrix::-webkit-scrollbar {
+		width: 6px;
+	}
+	.knowledge-matrix::-webkit-scrollbar-thumb {
+		background: rgba(255,255,255,0.1);
+		border-radius: 3px;
+	}
+</style>

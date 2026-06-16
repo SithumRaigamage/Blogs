@@ -1,0 +1,19 @@
+{
+	"title": "Achieving Zero-Downtime in Kubernetes",
+	"description": "How to configure rolling updates and readiness probes to deploy updates safely.",
+	"date": "2024-06-20",
+	"tags": ["Kubernetes", "DevOps", "CI/CD", "Infrastructure"],
+	"status": "published",
+	"focus_area": "devops",
+	"system_design": {
+		"problem": "Frequent user disconnections during new deployment rollouts.",
+		"approach": "Configured Pod Disruption Budgets, Readiness Probes, and Rolling Update strategies.",
+		"tradeoffs": "Deployments take slightly longer as we wait for the new pods to become strictly 'ready'.",
+		"outcome": "Achieved 99.99% uptime with completely invisible user deployments."
+	},
+	"thinking_notes": [
+		"Liveness probes were initially terminating pods too early.",
+		"PreStop hooks were crucial to let the application drain active requests safely."
+	],
+	"content": "Kubernetes orchestration allows for robust deployments, but a safe deployment relies completely on correct probe configurations. Rolling updates ensure that at least X percentage of pods are always handling traffic..."
+}

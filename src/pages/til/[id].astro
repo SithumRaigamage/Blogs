@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+	const tils = await getCollection('til');
+	return tils.map(post => ({
+		params: { id: post.id },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { data } = post;
+---
+
+<BaseLayout title={`${data.title} | TIL`}>
+	<div class="til-detail-container animate-fade">
+		<header class="header">
+			<a href="/til" class="back-link">← All Atomic Insights</a>
+			<div class="meta-row">
+				<span class="category">{data.category?.toUpperCase() || 'GENERAL'}</span>
+				<span class="date">{data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+			</div>
+			<h1 class="gradient-text">{data.title}</h1>
+			<div class="tags">
+				{data.tags.map(tag => <span class="tag">#{tag}</span>)}
+			</div>
+		</header>
+
+		<article class="til-body glass-card">
+			<p>{data.content}</p>
+		</article>
+
+		<div class="dev-only dev-metadata glass-card">
+			<span class="dev-label">TIL Raw Object</span>
+			<pre><code>{JSON.stringify({ id: post.id, collection: 'til', tags: data.tags, metadata: data }, null, 2)}</code></pre>
+		</div>
+	</div>
+
+	<style>
+		.til-detail-container {
+			max-width: 800px;
+			margin: 0 auto;
+			padding: 2rem 0;
+		}
+
+		.back-link {
+			display: inline-block;
+			color: var(--text-secondary);
+			text-decoration: none;
+			margin-bottom: 2rem;
+			font-size: 0.95rem;
+			transition: var(--transition-smooth);
+		}
+
+		.back-link:hover {
+			color: var(--accent-primary);
+		}
+
+		.meta-row {
+			display: flex;
+			align-items: center;
+			gap: 1.5rem;
+			margin-bottom: 1rem;
+		}
+
+		.category {
+			color: var(--accent-secondary);
+			font-family: var(--font-mono);
+			font-weight: bold;
+			font-size: 0.8rem;
+			letter-spacing: 0.1em;
+		}
+
+		.date {
+			color: var(--text-secondary);
+			font-size: 0.9rem;
+		}
+
+		h1 {
+			font-size: 2.5rem;
+			line-height: 1.2;
+			margin-bottom: 1.5rem;
+		}
+
+		.tags {
+			display: flex;
+			gap: 1rem;
+			margin-bottom: 3rem;
+		}
+
+		.tag {
+			font-family: var(--font-mono);
+			font-size: 0.8rem;
+			color: var(--text-secondary);
+		}
+
+		.til-body {
+			padding: 3rem;
+			font-size: 1.2rem;
+			line-height: 1.8;
+			color: var(--text-primary);
+			border-left: 2px solid var(--accent-primary);
+		}
+
+		body.dev-mode .til-body {
+			border-left-color: var(--accent-secondary);
+		}
+
+		.dev-metadata {
+			margin-top: 3rem;
+			overflow-x: auto;
+		}
+		
+		.dev-metadata pre {
+			margin: 0;
+		}
+	</style>
+</BaseLayout>

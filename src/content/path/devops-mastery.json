@@ -1,0 +1,10 @@
+{
+	"title": "Mastering DevOps & Deployments",
+	"description": "A comprehensive track covering local containerization workflows to high-availability cluster deployments.",
+	"nodes": [
+		"til-docker-caching",
+		"til-docker-compose-profiles",
+		"blog-kubernetes-zero-downtime",
+		"blog-scaling-with-microservices"
+	]
+}

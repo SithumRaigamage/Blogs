@@ -1,0 +1,19 @@
+{
+	"title": "Scaling Node.js with Microservices",
+	"description": "How to handle traffic spikes by decoupling monolithic applications.",
+	"date": "2024-03-21",
+	"tags": ["Node.js", "Architecture", "Microservices", "Scalability"],
+	"status": "published",
+	"focus_area": "architecture",
+	"system_design": {
+		"problem": "Single monolithic server becoming a bottleneck during high-load periods.",
+		"approach": "Breaking down the core services into independent, auto-scaling microservices.",
+		"tradeoffs": "Increased operational complexity vs. horizontal scalability.",
+		"outcome": "Reduced response times by 40% and improved fault tolerance."
+	},
+	"thinking_notes": [
+		"Considered using Serverless first, but the execution time was too long.",
+		"Message queues were essential for event-driven coordination."
+	],
+	"content": "This is a placeholder for the blog content explaining the architecture of microservices..."
+}

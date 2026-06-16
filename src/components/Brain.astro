@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import ThreeBrain from './ThreeBrain.tsx';
+
+const blogs = await getCollection('blog');
+const tils = await getCollection('til');
+
+// Prepare graph data
+const nodes = [
+	...blogs.map(post => ({
+		id: `blog-${post.id}`,
+		label: post.data.title,
+		type: 'blog',
+		url: `/blog/${post.id}`,
+		tags: post.data.tags,
+		val: 4 // larger size for blogs
+	})),
+	...tils.map(post => ({
+		id: `til-${post.id}`,
+		label: post.data.title,
+		type: 'til',
+		url: `/til/${post.id}`,
+		tags: post.data.tags,
+		val: 1.5 // smaller size for tils
+	}))
+];
+
+// Create edges based on shared tags
+const links: any[] = [];
+for (let i = 0; i < nodes.length; i++) {
+	for (let j = i + 1; j < nodes.length; j++) {
+		const nodeA = nodes[i];
+		const nodeB = nodes[j];
+		const sharedTags = nodeA.tags.filter((tag: string) => nodeB.tags.includes(tag));
+		if (sharedTags.length > 0) {
+			links.push({
+				source: nodeA.id,
+				target: nodeB.id,
+				weight: sharedTags.length
+			});
+		}
+	}
+}
+
+const graphData = { nodes, links };
+---
+
+<ThreeBrain client:only="react" graphData={graphData} />

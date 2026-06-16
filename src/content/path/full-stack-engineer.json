@@ -1,0 +1,8 @@
+{
+	"title": "Full Stack Engineering Foundations",
+	"description": "Connecting robust stateless backends with highly scalable frontend component architectures.",
+	"nodes": [
+		"blog-node-api-auth",
+		"blog-advanced-react-patterns"
+	]
+}
